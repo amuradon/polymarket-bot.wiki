@@ -15,3 +15,7 @@
 * Everything as code
 * Configuration drift detection
 * Alert, naplánování změn, okamžité změny
+
+## Nápady
+* Uzavírat partnerství při různých příležitostech
+  * Při pokrývání addonů můžu uzavírat partnerství, např. X-ray
