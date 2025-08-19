@@ -19,3 +19,4 @@
 ## Nápady
 * Uzavírat partnerství při různých příležitostech
   * Při pokrývání addonů můžu uzavírat partnerství, např. X-ray
+* AI asistent pro CaC, IaC, testování, project management...
