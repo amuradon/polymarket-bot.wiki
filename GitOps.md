@@ -3,6 +3,7 @@
 * Schemes content
 * Plugins config
 * Hodně uživatelů migruje na cloud, jak jim v tom pomoci? Export CaC / Import CaC
+* Rollback
 * Git source of truth - monitoruje Git repo na zmeny a ihned aplikuje, neni treba pipeline
 * Config drift detection - dokaze zjistit rucni konfiguraci
 * Zrcadleni jine instance - asi uz jine pluginy nabizeji
