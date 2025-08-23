@@ -19,6 +19,7 @@
 * Project template
 * ScriptRunner scripts as code
 * Everything as code
+* Co Jira nemá oproti konkurenci (DevRev, Basecamp, Asana, Trello, Notion, Linear, GitLab, Monday.com , Hive, and nTask) a uživatelům chybí
 
 ### Bonus
 Přes AI automatizovat forum, tickets scraping na forum příspěvek, landing page a zjišťování zájmu (analýza trhu). Nejen Jiru, ale i addony a případnou konkurenci a dodávat, co si uživatelé žádají, ale jejich addon nepřináší
