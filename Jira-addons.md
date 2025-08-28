@@ -18,6 +18,8 @@
 * Verzování ^ uvnitř Jiry
 * Flexible workflow - nastavitelné transitions
 * Project template
+* Issue template
+* Self-service
 * ScriptRunner scripts as code
 * Everything as code
 * Co Jira nemá oproti konkurenci (DevRev, Basecamp, Asana, Trello, Notion, Linear, GitLab, Monday.com , Hive, and nTask) a uživatelům chybí
