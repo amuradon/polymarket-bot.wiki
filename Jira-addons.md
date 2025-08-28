@@ -1,7 +1,6 @@
 # Nápady
 * Configuration-as-code
 * Sledování využití instalovaných addonů
-* Startup hooks - nejde pres ScriptRunner? Link z ChatGPT odkazuje na úplně jiný problém
 * Granulární nastavení oprávnění
 * Clustering - node health dashboard, monitoring, integrace
 * Bordel - monitoring project health, usage, addony, uživatele - užívání, duplicity, velmi blízké schemes a jejich entity
