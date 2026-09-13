@@ -9,7 +9,9 @@
 * Mispricing BTC up/down
   - Model oproti kurzu v průběhu intervalu
   - Model oproti kurzu na konci intervalu - prakticky nereálné zvrátit výsledek kvůli TWAP, ale hodnota kurzu 98c
+  - Různé intervaly, různé strategie, protože se to chová jinak s ohledem na čas rozpadu
 * Sport/fotbal
+  - Pravděpodobnost vstřelení gólu, výhry, obratu favoritem
 
 ## Výřazené
 * Počasí - nejvyšší/nejnižší teplota za den, pomocí modelů lze statisticky předpovědět
