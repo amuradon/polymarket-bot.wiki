@@ -2,6 +2,8 @@
 * Pro algotrading je klíčový backtesting
 * Pro kvalitní backtesting je potřeba dostupnost kvalitních historických dat (crypto)
 * Je potřeba dostatečná likvidita
+* Na Polymarket existuje edge v rozdílu mezi realitou a emocemi retailu
+* 
 
 # Nápady
 * Inter-exchange arbitráž - mezi překrývajícími se trhy
