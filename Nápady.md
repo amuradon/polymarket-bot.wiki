@@ -1,0 +1,11 @@
+* Inter-exchange arbitráž - mezi překrývajícími se trhy
+* Cross-exchange arbitráž - mezi stejnými či překrývajícími se trhy
+* Latency/časová arbitráž
+  - např. směrová strategie BTC podle Binance
+  - Ve fotbale se zdá nerealizovatelná, velmi rychlé reakce MM, ale ještě by se dalo prozkoumat, potřebuji získat data
+* Strategie založené na zprávách a událostech (informační a časová arbitráž) - politika, sport
+
+# Statistické arbitráže
+* Mispricing BTC up/down
+* Počasí ??? - nejvyšší teplota za den, pomocí modelů lze statisticky předpovědět
+* Sport/fotbal
