@@ -7,5 +7,10 @@
 
 # Statistické arbitráže
 * Mispricing BTC up/down
-* Počasí ??? - nejvyšší teplota za den, pomocí modelů lze statisticky předpovědět
+  - Model oproti kurzu v průběhu intervalu
+  - Model oproti kurzu na konci intervalu - prakticky nereálné zvrátit výsledek kvůli TWAP, ale hodnota kurzu 98c
 * Sport/fotbal
+
+## Výřazené
+* Počasí - nejvyšší/nejnižší teplota za den, pomocí modelů lze statisticky předpovědět
+  - Příliš malá likvidita
