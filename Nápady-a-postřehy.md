@@ -1,3 +1,9 @@
+# Postřehy
+* Pro algotrading je klíčový backtesting
+* Pro kvalitní backtesting je potřeba dostupnost kvalitních historických dat (crypto)
+* Je potřeba dostatečná likvidita
+
+# Nápady
 * Inter-exchange arbitráž - mezi překrývajícími se trhy
 * Cross-exchange arbitráž - mezi stejnými či překrývajícími se trhy
 * Latency/časová arbitráž
@@ -5,7 +11,7 @@
   - Ve fotbale se zdá nerealizovatelná, velmi rychlé reakce MM, ale ještě by se dalo prozkoumat, potřebuji získat data
 * Strategie založené na zprávách a událostech (informační a časová arbitráž) - politika, sport
 
-# Statistické arbitráže
+## Statistické arbitráže
 * Mispricing BTC up/down
   - Model oproti kurzu v průběhu intervalu
   - Model oproti kurzu na konci intervalu - prakticky nereálné zvrátit výsledek kvůli TWAP, ale hodnota kurzu 98c
@@ -13,6 +19,6 @@
 * Sport/fotbal
   - Pravděpodobnost vstřelení gólu, výhry, obratu favoritem - pro model využít bohaté statistiky, které dnes existují (dostupnost, cena, backtesting)
 
-## Výřazené
+### Vyřazené
 * Počasí - nejvyšší/nejnižší teplota za den, pomocí modelů lze statisticky předpovědět
   - Příliš malá likvidita
