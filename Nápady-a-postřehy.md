@@ -1,3 +1,9 @@
+* Chytání pomalých market makerů
+* Využití pomalosti TWAP - více různých TWAP 60s, 30s, 15s a mispricing
+* Kolektor vlastních dat na cílovém stroji
+* Absorbce na Binance
+
+
 # Postřehy
 * Pro algotrading je klíčový backtesting
 * Pro kvalitní backtesting je potřeba dostupnost kvalitních historických dat (crypto)
