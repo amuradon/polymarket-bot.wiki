@@ -1,7 +1,7 @@
 * Chytání pomalých market makerů
 * Využití pomalosti TWAP - více různých TWAP 60s, 30s, 15s a mispricing
 * Kolektor vlastních dat na cílovém stroji
-* Absorbce na Binance
+* Absorpce na Binance
 
 
 # Postřehy
@@ -12,6 +12,8 @@
 * 
 
 # Nápady
+* Reverse-engineering whales - MM?
+* Crypto: pohyb při přechodu PM trhu
 * Inter-exchange arbitráž - mezi překrývajícími se trhy
 * Cross-exchange arbitráž - mezi stejnými či překrývajícími se trhy
 * Latency/časová arbitráž
