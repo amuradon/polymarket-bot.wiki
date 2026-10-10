@@ -14,6 +14,9 @@
 # Nápady
 * Reverse-engineering whales - MM?
 * Crypto: pohyb při přechodu PM trhu
+* Crypto: velká volatilita -> velké výkyvy
+* Crypto: TWAP blízko / osciluje okolo target price -> velké výkyvy
+* Crypto: nechápání TWAP manuálním retailem
 * Inter-exchange arbitráž - mezi překrývajícími se trhy
 * Cross-exchange arbitráž - mezi stejnými či překrývajícími se trhy
 * Latency/časová arbitráž
