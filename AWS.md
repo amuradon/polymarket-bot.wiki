@@ -158,3 +158,13 @@ Remove-Item $tarFile
    - **Port number**: `2222`
    - **User name**: `ec2-user`
    - **Private key file** (*Advanced → SSH → Authentication*): `C:\Users\marti\.ssh\id_ed25519.ppk` (převedený z `id_ed25519`)
+
+# ZStandard
+Spusť PowerShell jako správce
+```
+choco install zstandard
+```
+Extrakce
+```
+zstd -d .\BTCUSDT-aggTrades-2026-10-12.jsonl.zst -o .\BTCUSDT-aggTrades-2026-10-12.jsonl
+```
