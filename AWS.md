@@ -143,4 +143,18 @@ Remove-Item $tarFile
 ```
 *(Poznámka: Možnost 3 funguje pouze do limitu výstupu SSM příkazu, tj. zhruba do ~18 KB po Base64 u standardního výstupu; pro reálné několikamegabajtové denní soubory použijte **Možnost 1 (`scp` přes SSM)** nebo **Možnost 2 (`aws s3 sync`)**.)*
 
-Chcete, abych vám připravil automatický skript pro **Možnost 1 (`scp` přes SSM)**, nebo raději doplnil **S3 synchronizaci (Možnost 2)**?
+# WinSCP
+
+1. V PowerShellu spusťte SSM port-forwarding z lokálního portu `2222` na port `22` na EC2:
+   ```powershell
+   aws ssm start-session `
+     --region eu-west-1 `
+     --target i-08fe8a64d89f05ea9 `
+     --document-name AWS-StartPortForwardingSession `
+     --parameters '{\"portNumber\":[\"22\"],\"localPortNumber\":[\"2222\"]}'
+   ```
+2. Ve **WinSCP** se pak připojte na:
+   - **Host name**: `localhost`
+   - **Port number**: `2222`
+   - **User name**: `ec2-user`
+   - **Private key file** (*Advanced → SSH → Authentication*): `C:\Users\marti\.ssh\id_ed25519.ppk` (převedený z `id_ed25519`)
