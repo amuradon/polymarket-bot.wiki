@@ -1,3 +1,5 @@
+# Připojení k EC2 a web
+
 Protože je instance `i-08fe8a64d89f05ea9` (`eu-west-1`) zabezpečena podle AWS best practices pomocí **AWS Systems Manager (SSM) Session Manageru** (nemá do internetu otevřený SSH port `22`, takže na ni nemohou útočit botnety a nemusíte spravovat `.pem` klíče), můžete se k ní připojit třemi způsoby:
 
 ---
@@ -65,3 +67,80 @@ Po připojení přes Session Manager (bod 1 nebo 2) se přepněte na `ec2-user` 
   ```bash
   df -h /mnt/ebs/polymarket-data
   ```
+
+# Stažení data souborů
+
+Samotný `aws ssm start-session` je textový terminál, takže pro přenos binárních `.jsonl.zst` souborů z `/mnt/ebs/polymarket-data/collector` na váš lokální disk (např. do `D:\Crypto\data\Polymarket\collector`) máte **3 možnosti** podle velikosti dat a toho, jak často chcete stahovat (všechny zachovávají **uzavřený firewall bez veřejného portu 22**):
+
+---
+
+### Možnost 1: Standardní `scp` tunelované přes SSM (bez otevírání portu 22 v Security Group)
+
+SSM umí tunelovat SSH/SCP provoz přes `AWS-StartSSHSession`. Stačí jednorázově nahrát váš lokální veřejný SSH klíč (`~/.ssh/id_rsa.pub` nebo `~/.ssh/id_ed25519.pub`) na instanci a pak můžete spouštět běžné `scp -r`:
+
+1. **Jednorázové přidání vašeho SSH klíče na EC2 přes SSM** (spusťte v PowerShellu):
+   ```powershell
+   # Pokud ještě nemáte lokální SSH klíč, vygenerujte si ho: ssh-keygen -t ed25519
+   $pubKey = (Get-Content "$HOME\.ssh\id_ed25519.pub" -Raw).Trim()
+   aws ssm send-command `
+     --region eu-west-1 `
+     --instance-ids "i-08fe8a64d89f05ea9" `
+     --document-name "AWS-RunShellScript" `
+     --parameters "commands=['mkdir -p /home/ec2-user/.ssh && echo `"$pubKey`" >> /home/ec2-user/.ssh/authorized_keys && chown -R ec2-user:ec2-user /home/ec2-user/.ssh && chmod 600 /home/ec2-user/.ssh/authorized_keys']"
+   ```
+
+2. **Jednorázové nastavení `~/.ssh/config` na vašem Windows PC**:
+   Přidejte do souboru `C:\Users\marti\.ssh\config`:
+   ```ssh-config
+   Host i-* mi-*
+       User ec2-user
+       IdentityFile ~/.ssh/id_ed25519
+       ProxyCommand C:\Program Files\Amazon\SessionManagerPlugin\bin\session-manager-plugin.exe "%h" eu-west-1 StartSession AWS-StartSSHSession "{\"portNumber\":[\"%p\"]}"
+   ```
+
+3. **Stažení všech `.jsonl.zst` souborů jedním příkazem `scp`**:
+   ```powershell
+   scp -r i-08fe8a64d89f05ea9:/mnt/ebs/polymarket-data/collector D:\Crypto\data\Polymarket\
+   ```
+
+---
+
+### Možnost 2: AWS Best Practice pro objemná data — Přes S3 (`aws s3 sync`)
+
+Samotný SSM kanál má omezenou propustnost (řádově jednotky MB/s). Protože `depthDiff` a CLOB streamy vygenerují stovky MB denně, **nejrychlejší a nejspolehlivější způsob v AWS** je:
+- Přenos mezi EC2 a S3 ve stejném regionu (`eu-west-1`) je **zdarma** a běží rychlostí stovek MB/s.
+- Na EC2 běží jednoduchý cron (nebo jednorázový SSM příkaz) `aws s3 sync /mnt/ebs/polymarket-data/collector s3://<bucket>/collector`.
+- Na svém PC pak kdykoliv spustíte:
+  ```powershell
+  aws s3 sync s3://<bucket>/collector D:\Crypto\data\Polymarket\collector --region eu-west-1
+  ```
+*(Pokud chcete tuto variantu, mohu vám privátní S3 bucket a oprávnění rovnou přidat do CloudFormation šablony [`data-collector-ec2.yaml`](file:///c:/work/workspace-java/polymarket-bot/infra/data-collector-ec2.yaml) a připravit lokální skript.)*
+
+---
+
+### Možnost 3: Okamžité stažení menšího objemu dat přímo přes `aws ssm send-command` (bez `session-manager-plugin` a bez S3)
+
+Pokud si chcete hned teď stáhnout aktuální `.jsonl.zst` soubory bez instalace pluginu, tento PowerShell skript zabalí adresář `/mnt/ebs/polymarket-data/collector` na EC2 do `.tar`, přenese jej přes SSM a rozbalí na váš disk:
+
+```powershell
+$targetDir = "D:\Crypto\data\Polymarket\collector-download"
+New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
+
+$cmdId = aws ssm send-command `
+  --region eu-west-1 `
+  --instance-ids "i-08fe8a64d89f05ea9" `
+  --document-name "AWS-RunShellScript" `
+  --parameters 'commands=["tar -cf - -C /mnt/ebs/polymarket-data collector | base64 -w 0"]' `
+  --query "Command.CommandId" --output text
+
+aws ssm wait command-executed --region eu-west-1 --command-id $cmdId --instance-id "i-08fe8a64d89f05ea9"
+$b64 = aws ssm get-command-invocation --region eu-west-1 --command-id $cmdId --instance-id "i-08fe8a64d89f05ea9" --query "StandardOutputContent" --output text
+
+$tarFile = Join-Path $targetDir "collector.tar"
+[IO.File]::WriteAllBytes($tarFile, [Convert]::FromBase64String($b64.Trim()))
+tar -xf $tarFile -C $targetDir
+Remove-Item $tarFile
+```
+*(Poznámka: Možnost 3 funguje pouze do limitu výstupu SSM příkazu, tj. zhruba do ~18 KB po Base64 u standardního výstupu; pro reálné několikamegabajtové denní soubory použijte **Možnost 1 (`scp` přes SSM)** nebo **Možnost 2 (`aws s3 sync`)**.)*
+
+Chcete, abych vám připravil automatický skript pro **Možnost 1 (`scp` přes SSM)**, nebo raději doplnil **S3 synchronizaci (Možnost 2)**?
