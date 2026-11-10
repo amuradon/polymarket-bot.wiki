@@ -149,7 +149,7 @@ Remove-Item $tarFile
    ```powershell
    aws ssm start-session `
      --region eu-west-1 `
-     --target i-058e25a0b3334934d `
+     --target i-0e826b5eb507d87be `
      --document-name AWS-StartPortForwardingSession `
      --parameters '{\"portNumber\":[\"22\"],\"localPortNumber\":[\"2222\"]}'
    ```
