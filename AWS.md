@@ -1,14 +1,14 @@
 # Připojení k EC2 a web
 
-Protože je instance `i-0e826b5eb507d87be` (`eu-west-1`) zabezpečena podle AWS best practices pomocí **AWS Systems Manager (SSM) Session Manageru** (nemá do internetu otevřený SSH port `22`, takže na ni nemohou útočit botnety a nemusíte spravovat `.pem` klíče), můžete se k ní připojit třemi způsoby:
+Protože je instance `i-0e5145f879cac943b` (`eu-west-1`) zabezpečena podle AWS best practices pomocí **AWS Systems Manager (SSM) Session Manageru** (nemá do internetu otevřený SSH port `22`, takže na ni nemohou útočit botnety a nemusíte spravovat `.pem` klíče), můžete se k ní připojit třemi způsoby:
 
 ---
 
 ### 1. Nejrychlejší způsob: Přímo v prohlížeči přes AWS Console (bez instalace čehokoliv)
 
 1. Otevřete **AWS Console** a přepněte se do zvoleného regionu **Ireland (`eu-west-1`)**:
-   👉 `https://eu-west-1.console.aws.amazon.com/ec2/home?region=eu-west-1#Instances:instanceId=i-0e826b5eb507d87be`
-2. Označte instanci **`polymarket-bot-data-instance`** (`i-0e826b5eb507d87be`) a klikněte vpravo nahoře na **Connect**.
+   👉 `https://eu-west-1.console.aws.amazon.com/ec2/home?region=eu-west-1#Instances:instanceId=i-0e5145f879cac943b`
+2. Označte instanci **`polymarket-bot-data-instance`** (`i-0e5145f879cac943b`) a klikněte vpravo nahoře na **Connect**.
 3. Vyberte záložku **Session Manager** a klikněte na oranžové tlačítko **Connect**.
 4. V novém okně prohlížeče se vám ihned otevře interaktivní bash terminál přímo na EC2 instanci.
 
@@ -26,7 +26,7 @@ Pokud se chcete připojovat přímo ze svého počítače z PowerShellu:
 
 2. **Připojení k interaktivnímu terminálu instance**:
    ```powershell
-   aws ssm start-session --region eu-west-1 --target i-0e826b5eb507d87be
+   aws ssm start-session --region eu-west-1 --target i-0e5145f879cac943b
    ```
 
 ---
@@ -38,7 +38,7 @@ Pokud si chcete ze svého PC v prohlížeči nebo přes `curl` zobrazit `http://
 ```powershell
 aws ssm start-session `
   --region eu-west-1 `
-  --target i-0e826b5eb507d87be `
+  --target i-0e5145f879cac943b `
   --document-name AWS-StartPortForwardingSession `
   --parameters '{\"portNumber\":[\"8084\"],\"localPortNumber\":[\"8084\"]}'
 ```
@@ -84,7 +84,7 @@ SSM umí tunelovat SSH/SCP provoz přes `AWS-StartSSHSession`. Stačí jednoráz
    $pubKey = (Get-Content "$HOME\.ssh\id_ed25519.pub" -Raw).Trim()
    aws ssm send-command `
      --region eu-west-1 `
-     --instance-ids "i-0e826b5eb507d87be" `
+     --instance-ids "i-0e5145f879cac943b" `
      --document-name "AWS-RunShellScript" `
      --parameters "commands=['mkdir -p /home/ec2-user/.ssh && echo `"$pubKey`" >> /home/ec2-user/.ssh/authorized_keys && chown -R ec2-user:ec2-user /home/ec2-user/.ssh && chmod 600 /home/ec2-user/.ssh/authorized_keys']"
    ```
@@ -100,7 +100,7 @@ SSM umí tunelovat SSH/SCP provoz přes `AWS-StartSSHSession`. Stačí jednoráz
 
 3. **Stažení všech `.jsonl.zst` souborů jedním příkazem `scp`**:
    ```powershell
-   scp -r i-0e826b5eb507d87be:/mnt/ebs/polymarket-data/collector D:\Crypto\data\Polymarket\
+   scp -r i-0e5145f879cac943b:/mnt/ebs/polymarket-data/collector D:\Crypto\data\Polymarket\
    ```
 
 ---
@@ -128,13 +128,13 @@ New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
 
 $cmdId = aws ssm send-command `
   --region eu-west-1 `
-  --instance-ids "i-0e826b5eb507d87be" `
+  --instance-ids "i-0e5145f879cac943b" `
   --document-name "AWS-RunShellScript" `
   --parameters 'commands=["tar -cf - -C /mnt/ebs/polymarket-data collector | base64 -w 0"]' `
   --query "Command.CommandId" --output text
 
-aws ssm wait command-executed --region eu-west-1 --command-id $cmdId --instance-id "i-0e826b5eb507d87be"
-$b64 = aws ssm get-command-invocation --region eu-west-1 --command-id $cmdId --instance-id "i-0e826b5eb507d87be" --query "StandardOutputContent" --output text
+aws ssm wait command-executed --region eu-west-1 --command-id $cmdId --instance-id "i-0e5145f879cac943b"
+$b64 = aws ssm get-command-invocation --region eu-west-1 --command-id $cmdId --instance-id "i-0e5145f879cac943b" --query "StandardOutputContent" --output text
 
 $tarFile = Join-Path $targetDir "collector.tar"
 [IO.File]::WriteAllBytes($tarFile, [Convert]::FromBase64String($b64.Trim()))
@@ -149,7 +149,7 @@ Remove-Item $tarFile
    ```powershell
    aws ssm start-session `
      --region eu-west-1 `
-     --target i-0e826b5eb507d87be `
+     --target i-0e5145f879cac943b `
      --document-name AWS-StartPortForwardingSession `
      --parameters '{\"portNumber\":[\"22\"],\"localPortNumber\":[\"2222\"]}'
    ```
