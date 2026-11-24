@@ -31,16 +31,16 @@ Pokud se chcete připojovat přímo ze svého počítače z PowerShellu:
 
 ---
 
-### 3. Zpřístupnění REST API (`:8084`) na váš `localhost` (Port Forwarding přes SSM)
+### 3. Zpřístupnění REST API (`:8080`) na váš `localhost` (Port Forwarding přes SSM)
 
-Pokud si chcete ze svého PC v prohlížeči nebo přes `curl` zobrazit `http://localhost:8084/api/collector/status` (bez otevírání portu do internetu):
+Pokud si chcete ze svého PC v prohlížeči nebo přes `curl` zobrazit `http://localhost:8080/api/collector/status` (bez otevírání portu do internetu):
 
 ```powershell
 aws ssm start-session `
   --region eu-west-1 `
   --target i-0e5145f879cac943b `
   --document-name AWS-StartPortForwardingSession `
-  --parameters '{\"portNumber\":[\"8084\"],\"localPortNumber\":[\"8084\"]}'
+  --parameters '{\"portNumber\":[\"443\"],\"localPortNumber\":[\"8080\"]}'
 ```
 Dokud necháte tento příkaz běžet, máte v prohlížeči na svém PC dostupný stav kolektoru na adrese:
 👉 `http://localhost:8084/api/collector/status`
@@ -57,7 +57,7 @@ Po připojení přes Session Manager (bod 1 nebo 2) se přepněte na `ec2-user` 
   ```
 - **Kontrola stavu všech streamů a počtu zapsaných záznamů:**
   ```bash
-  curl -s http://localhost:8084/api/collector/status | jq .
+  curl -s http://localhost:8080/api/collector/status | jq .
   ```
 - **Kontrola nasbíraných `.jsonl.zst` souborů na 50 GB EBS disku:**
   ```bash
