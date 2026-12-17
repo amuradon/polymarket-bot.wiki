@@ -22,7 +22,7 @@
 * Latency/časová arbitráž
   - např. směrová strategie BTC podle Binance
   - Ve fotbale se zdá nerealizovatelná, velmi rychlé reakce MM, ale ještě by se dalo prozkoumat, potřebuji získat data
-* Strategie založené na zprávách a událostech (informační a časová arbitráž) - politika, sport
+* Strategie založené na zprávách a událostech (informační a časová arbitráž) - politika, sport, crypto, perpetuals
 
 ## Statistické arbitráže
 * Mispricing BTC up/down
