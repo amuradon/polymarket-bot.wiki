@@ -1,1 +1,0 @@
-* Více různých landing pages má větší konverzi https://blog.hubspot.com/blog/tabid/6307/bid/33756/why-you-yes-you-need-to-create-more-landing-pages.aspx
